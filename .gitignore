@@ -10,6 +10,9 @@ venv/
 # Sync Local
 sync_local.json
 
+# Configurações Locais
+config.json
+
 #Backup Local
 backups/
 

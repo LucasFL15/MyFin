@@ -22,11 +22,24 @@ from contextlib import contextmanager
 DB_PATH = Path(__file__).with_name("financas.db")
 BACKUP_DIR = Path(__file__).with_name("backups")
 
-# Pasta de sincronização do banco de dados pelo Google Drive.
-SYNC_DIR = Path(r"G:\Meu Drive\MyFin\sync")
-SYNC_DB_PATH = SYNC_DIR / "financas_sync.db"
+CONFIG_PATH = Path(__file__).with_name("config.json")
 
+if not CONFIG_PATH.exists():
+    st.error(
+        "O arquivo de configuração não foi encontrado. "
+        "Crie um arquivo chamado config.json na mesma pasta do aplicativo, "
+        "com o caminho de sua preferência para o Google Drive."
+    )
+    st.stop()
+
+with open(CONFIG_PATH, "r" , encoding = "utf-8") as file:
+    config = json.load(file)
+
+# Pasta de sincronização do banco de dados pelo Google Drive.
+SYNC_DIR = Path(config["sync_dir"])
+SYNC_DB_PATH = SYNC_DIR / "financas_sync.db"
 SYNC_INFO_PATH = SYNC_DIR / "sync_info.json"
+
 LOCAL_SYNC_INFO_PATH = Path(__file__).with_name("sync_local.json")
 
 SYNC_DIR.mkdir(parents = True, exist_ok= True)

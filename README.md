@@ -65,12 +65,6 @@ O projeto foi desenvolvido para uso pessoal, com foco em simplicidade, organiza�
 git clone URL_DO_REPOSITORIO
 ```
 
-Entre na pasta do projeto:
-
-```bash
-cd meu-financeiro
-```
-
 ### 3. Instalar as dependências
 
 ```bash
@@ -81,13 +75,15 @@ pip install -r requirements.txt
 
 O aplicativo utiliza uma pasta do Google Drive para armazenar uma cópia sincronizada do banco de dados.
 
-No arquivo `MyFin.py`, configure o caminho da pasta de sincronização:
+Dentro da pasta do aplicativo, crie um arquivo chamado "config.json" com essa estrutura:
 
-```python
-SYNC_DIR = Path(r"G:\Meu Drive\MyFin\sync")
+```bash
+{
+    "sync_dir": "CAMINHO_DA_PASTA_DE_SINCRONIZAÇÃO_GOOGLE_DRIVE"
+}
 ```
 
-Ajuste o caminho conforme a localização do Google Drive no computador.
+Ajuste o caminho conforme a localização do Google Drive no computador e da pasta de sincronização escolhida dentro do Google Drive.
 
 Certifique-se de que a pasta esteja disponível localmente e sincronizada.
 

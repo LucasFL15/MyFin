@@ -1,0 +1,21 @@
+# Python
+__pychache__/
+*.py[cod]
+.venv/
+venv/
+
+# Arquivos Temporários
+*_temp.*
+
+# Sync Local
+sync_local.json
+
+#Backup Local
+backups/
+
+# DataBank e SQLite
+financas.db
+*.db
+*.db-wal
+*.db-shm
+financas_recebido_temp.db

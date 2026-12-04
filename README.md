@@ -2,7 +2,7 @@
 
 Aplicativo pessoal de controle financeiro desenvolvido em **Python e Streamlit**, com banco de dados SQLite. O objetivo é facilitar o registro de despesas, o acompanhamento de orçamentos e a análise dos hábitos de consumo.
 
-O projeto foi desenvolvido para uso pessoal, com foco em simplicidade, organização e possibilidade de evolução.
+O projeto foi desenvolvido para uso pessoal, com foco em simplicidade, organização e possibilidade de evolução. Com o objetivo sendo, além de controle financeiro, desenvolver um projeto pessoal e ir progedindo e evoluindo aos poucos.
 
 ## ✨ Funcionalidades
 
@@ -62,7 +62,7 @@ O projeto foi desenvolvido para uso pessoal, com foco em simplicidade, organiza�
 ### 2. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/LucasFL15/MyFin.git
 ```
 
 ### 3. Instalar as dependências
@@ -129,7 +129,7 @@ O funcionamento é dividido em duas partes:
 ## 🗄️ Estrutura dos arquivos
 
 ```text
-MeuFinanceiro/
+MyFin/
 │
 ├── MyFin.py
 ├── requirements.txt
@@ -140,6 +140,7 @@ MeuFinanceiro/
 │
 ├── backups/
 │
+├── config.json
 └── sync_local.json
 ```
 
@@ -152,7 +153,6 @@ O repositório contém o código-fonte do aplicativo, não os dados financeiros 
 - O banco SQLite é armazenado localmente.
 - A sincronização é realizada por meio do Google Drive.
 - Os arquivos financeiros e temporários são excluídos do Git pelo `.gitignore`.
-- O repositório é privado.
 
 ## 🗺️ Próximas melhorias
 
@@ -165,7 +165,8 @@ O projeto continua em desenvolvimento. Algumas melhorias planejadas incluem:
 - Previsões financeiras.
 - Metas de economia.
 - Reformulação visual da interface.
+- Disponibilização de uma versão mobile para praticidade
 
 ---
 
-**MyFin** — um projeto pessoal em constante evolução.
+**MyFin**

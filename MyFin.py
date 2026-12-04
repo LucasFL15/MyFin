@@ -22,6 +22,7 @@ from contextlib import contextmanager
 DB_PATH = Path(__file__).with_name("financas.db")
 BACKUP_DIR = Path(__file__).with_name("backups")
 
+# Pasta de sincronização do banco de dados pelo Google Drive.
 SYNC_DIR = Path(r"G:\Meu Drive\MyFin\sync")
 SYNC_DB_PATH = SYNC_DIR / "financas_sync.db"
 
@@ -32,7 +33,7 @@ SYNC_DIR.mkdir(parents = True, exist_ok= True)
 
 MAX_BACKUPS = 30
 
-st.set_page_config(page_title="Meu Financeiro", page_icon="💰", layout="wide")
+st.set_page_config(page_title="MyFin", page_icon="💰", layout="wide")
 
 # Abre uma conexão com o banco SQLite para consultar ou alterar informações.
 def get_connection(enable_foreign_keys=True):
@@ -467,7 +468,7 @@ initialize_database()
 if "sync_warning" in st.session_state:
     st.warning(st.session_state.pop("sync_warning"))
 
-st.title("💰 Meu Financeiro")
+st.title("💰 MyFin")
 
 st.caption("Controle seus gastos, acompanhe seus limites e entenda para onde seu dinheiro está indo.")
 
@@ -1097,6 +1098,7 @@ if st.sidebar.button("Receber dados do Google Drive"):
     try:
         restore_sync_backup()
         st.sidebar.success("Dados recebidos com sucesso!")
+        st.rerun()
 
     except Exception as error:
         st.sidebar.error(f"Falha ao receber os dados: {error}")
